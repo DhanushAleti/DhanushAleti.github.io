@@ -1,50 +1,46 @@
 # dhanushaleti.github.io
 
-Personal site for **Dhanush Aleti** — founder and AI orchestrator, building [Raha](https://raha-iota.vercel.app).
+Personal site of **Dhanush Aleti**: chemical engineering at IIT Madras, founder of [Raha](https://raha.software).
 
 Live at **https://dhanushaleti.github.io**
 
-## What this is
+## Design
 
-A single-page editorial site: fixed sidebar for identity and navigation, a scrolling
-main column of sections (About, Raha, Selected Work, In Progress, Stack, Contact).
-Dark-first with a light/dark toggle, built plain — no framework, no build step.
+A lab-notebook page: one reading column, a margin column for notes (dates, roles, links), and
+measured results set in monospace like a table of figures. Warm paper and warm black, one
+vermilion accent, light and dark themes.
 
-Design references the two-column editorial layout of [helloishan.com](https://helloishan.com),
-rebuilt in a violet → cyan brand.
+- Type: [Newsreader](https://fonts.google.com/specimen/Newsreader) (variable, optical sizes) and
+  [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), loaded without blocking render.
+- Accessibility: WCAG 2.2 AA. Text contrast is 5:1 or better in both themes, every control
+  works from the keyboard with a visible focus ring, and motion is off under
+  `prefers-reduced-motion`.
+- The page works without JavaScript; `main.js` only wires up the theme toggle.
 
-## Stack
-
-- Static **HTML / CSS / JS** — zero dependencies, zero build.
-- Fonts: Playfair Display + Inter (Google Fonts).
-- Hosting: GitHub Pages.
-
-## Structure
+## Files
 
 ```
-index.html      markup + content
-styles.css      design system (theme tokens, layout, responsive)
-main.js         theme toggle, mobile drawer, scroll reveal, active-nav
-assets/         avatar + favicon
+index.html        content and meta tags
+styles.css        tokens (light/dark), layout, type, motion
+main.js           theme toggle (the saved theme is applied inline in <head>)
+404.html          not-found page
+assets/           portrait (JPEG + WebP), favicon, touch icon, social card (og.png)
+robots.txt, sitemap.xml
 ```
 
-## Local preview
+## Run locally
 
-No build needed — open `index.html`, or serve the folder:
+No build step.
 
 ```bash
 python3 -m http.server 5173
 ```
 
-Then visit http://localhost:5173.
+Then open http://localhost:5173.
 
 ## Editing
 
-- **Copy / links:** edit `index.html`.
-- **Colours / spacing / type:** the `:root` (dark) and `:root[data-theme="light"]`
-  token blocks at the top of `styles.css`.
-- **Projects:** duplicate a `.work-card` block in the Selected Work section.
-
----
-
-<sub>Building in public from Hyderabad, India.</sub>
+- Copy and links: `index.html`. Each project is an `<article class="project">` with a
+  `.project-meta` margin note and a `.results` list of measured figures.
+- Colours: the token blocks at the top of `styles.css` (light first, then dark).
+- Update the "Now" date and `sitemap.xml` `lastmod` when the content changes.
